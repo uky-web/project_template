@@ -34,6 +34,7 @@ if [ -f "${DB_DIR}/${DB_NAME}" ]; then
     if [ -s "$file" ]; then
         siteurl=$(cat "$file")
         ddev drush config-set stage_file_proxy.settings origin "$siteurl" -y
+        ddev drush config-set stage_file_proxy.settings hotlink true -y
         ddev drush cr
         echo "Stage File Proxy enabled and configured..."
     else
